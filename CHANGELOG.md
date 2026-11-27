@@ -2,6 +2,10 @@
 
 Status: REVIEW | Updated: 2026-10-23 | Owner: Planning
 
+## Unreleased — 2026-11-28, TASK-101, TASK-102 and TASK-103 — the other pages on the redesigned patterns
+
+- Audited the pages outside the four pilot areas on their branch `task/TASK-101-102-103-redesigned-pages`: they carry the redesign through the tokens, the skeleton, the *Menu* and the list pattern; *Cari*'s results region now loads behind a skeleton, not a spinner; the record is `docs/08-testing/evidence/CR-002_PAGES_AUDIT.md`.
+
 ## Unreleased — 2026-11-28, TASK-100 — the list pattern and the four pilot areas
 
 - Built TASK-100 on its branch `task/TASK-100-list-pattern-and-pilot-areas`: *Masuk* with its two-step pages and the recovery codes' own stage, *Beranda*'s cards and first step, *Proyek*'s six columns and one-card journey with "Tahap n dari N" over a read-only track, *Stok*'s labelled rows below 1,025 px and its table above — the pilot's validated code by copy and review —, a project list restored by Back keeping its stages, and the ten failures of the old specifications reconciled with their evidence.
