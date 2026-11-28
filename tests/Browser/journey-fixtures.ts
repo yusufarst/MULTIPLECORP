@@ -54,6 +54,10 @@ export function watch(page: Page): Captured {
         // Inertia raises a network error for a request the browser cancelled as the page moved on (WebKit names it so);
         // a request that truly failed is caught below by requestfailed, which leaves out only the cancellations.
         if (error.message.startsWith('HttpNetworkError')) return;
+        // WebKit words a same-origin fetch the page cancelled by moving on as failing "access control checks": ROUTE-285's
+        // background status poll, read once as a page settles, cancelled by the journey's next navigation (run 46187153163).
+        // Only that poll's path, on WebKit; any other such report stays an error.
+        if (captured.engine === 'webkit' && /\/status\/[a-z-]+\/[0-9a-f-]{36} due to access control checks\.$/.test(error.message)) return;
         captured.console.push(`pageerror: ${error.message.slice(0, 300)}`);
     });
     page.on('response', (response) => {

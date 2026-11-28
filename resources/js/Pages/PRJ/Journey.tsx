@@ -104,12 +104,13 @@ function GroupFailed({ group }: { group: string }) {
     );
 }
 
-/** A part of the record: its heading, an action beside it, parted from the one above by space and a rule — a card only for a distinct object (GF-09). */
-function Section({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
+/** A part of the record: its heading, an action beside it, parted from the one above by space and a rule — a card only for a distinct object (GF-09).
+    `slot` names the whole part, its action included, as `main` named *Pengadaan* (`data-slot="procurement"`). */
+function Section({ title, action, slot, children }: { title: string; action?: ReactNode; slot?: string; children: ReactNode }) {
     const id = useId();
 
     return (
-        <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3 border-t border-border pt-5">
+        <section aria-labelledby={id} data-slot={slot} className="flex min-w-0 flex-col gap-3 border-t border-border pt-5">
             <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
                 <h2 id={id} className="text-heading-sm font-semibold text-text-primary">
                     {title}
@@ -323,10 +324,11 @@ export default function Journey({ project, journey, financial, can, return_href:
                         </Section>
                         {parts?.procurement !== undefined && (
                             <Section
+                                slot="procurement"
                                 title={t('purchases.project.title')}
                                 action={parts.procurement.can_create ? <Button variant="outline" size="sm" render={<a href={`/pembelian/baru?proyek=${project.id}`} />}>{t('actions.create_purchase')}</Button> : undefined}
                             >
-                                <div data-slot="procurement" className="min-w-0">
+                                <div className="min-w-0">
                                     {parts.procurement.purchases.length === 0 ? <p className="text-body text-text-secondary">{t('purchases.project.empty')}</p> : (
                                         <ul role="list" className="flex min-w-0 flex-col divide-y divide-border-subtle">
                                             {parts.procurement.purchases.map((purchase) => (

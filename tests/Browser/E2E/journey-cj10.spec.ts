@@ -215,10 +215,14 @@ test('CJ-10 at the desk: a high-risk account enrols in its enrolment-only sessio
     owner.secret = key;
     tookCode(owner);
     await page.getByRole('button', { name: 'Aktifkan' }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kode pemulihan');
+    // E5 (CR-002 K-6; TASK-100): the recovery codes on a stage of their own, "Lanjutkan" open only after the confirmation.
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Simpan kode pemulihan');
     await expect(page.getByRole('list', { name: 'Kode pemulihan' }).getByRole('listitem')).toHaveCount(8);
     await nothingStored(page, [key]);
-    await page.getByRole('button', { name: 'Lanjutkan' }).click();
+    const proceed = page.getByRole('button', { name: 'Lanjutkan' });
+    await expect(proceed).toBeDisabled();
+    await page.getByRole('checkbox', { name: 'Saya sudah menyimpan kode pemulihan di tempat yang aman.' }).check();
+    await proceed.click();
     await landed(page);
 
     // An Admin of the run's company at work in a browser of its own.

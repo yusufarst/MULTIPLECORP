@@ -86,8 +86,10 @@ test('switches the display language from the account menu by the keyboard alone 
     await page.keyboard.press('Enter');
     const menu = page.getByRole('menu');
     await expect(menu).toBeVisible();
-    // The menu takes the focus once it has opened, a frame after it shows — WebKit's later than Chromium's.
-    await expect.poll(() => menu.evaluate((element) => element.contains(document.activeElement)), { message: 'the focus moves into the open menu', timeout: 2_000 }).toBe(true);
+    // The menu takes the focus once it has opened, a frame after it shows — WebKit's later than Chromium's. Headless WebKit
+    // on CI painted no frame for 1.6 s and 2.6 s after this Enter (runs 46171637657 and 46187153163, their traces' screencast),
+    // so the bound is the suite's 10 s rather than 2 s; the focus must still reach the menu, by the keyboard alone.
+    await expect.poll(() => menu.evaluate((element) => element.contains(document.activeElement)), { message: 'the focus moves into the open menu', timeout: 10_000 }).toBe(true);
     const english = menu.getByRole('menuitemcheckbox', { name: 'English' });
 
     for (let press = 0; press < 12 && !(await english.evaluate((element) => element === document.activeElement)); press += 1) {

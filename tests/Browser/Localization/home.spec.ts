@@ -15,9 +15,12 @@ for (const [locale, texts] of [
 ] as const) {
     test(`shows the home pages in ${locale}`, async ({ page }) => {
         await page.setViewportSize({ width: 1280, height: 900 });
-        await importRun(page, `beranda-${locale}-${String(Date.now())}`, locale);
+        const run = await importRun(page, `beranda-${locale}-${String(Date.now())}`, locale);
 
-        await page.goto('/beranda');
+        // Beranda scoped to the run's own company: the consolidated view counts every company the parallel workers create,
+        // and a signal group a worker's project opens between the two audits changes the page's regions — data, not language
+        // (PR #108's run 46187783859). The audit's assertions are unchanged.
+        await page.goto(`/beranda?perusahaan=${run.company}`);
         await expect(page.getByRole('heading', { name: texts.home, level: 1 })).toBeVisible();
         await expect(page.getByRole('region', { name: texts.decisions })).toBeVisible();
         await auditPage(page, locale, 'PG-006');

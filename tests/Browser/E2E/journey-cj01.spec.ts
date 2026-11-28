@@ -152,6 +152,9 @@ async function createOnPhoneAmendAtDesk(page: Page, run: JourneyRun, title: stri
     });
     await expect(page.getByText('Proyek dibuat dan nomornya ditetapkan.')).toBeVisible();
     const flow = await landedFlow(page, run, title);
+    // K-6 and D-6 (APPR-047, APPR-049; TASK-100): on the phone "Tahap n dari N" first, the track folded under "Tahap proyek".
+    await expect(page.locator('#konten')).toContainText(/Tahap \d+ dari \d+/);
+    await page.getByRole('button', { name: 'Tahap proyek' }).click();
     await expect(page.getByRole('list', { name: 'Tahap proyek' })).toBeVisible();
     await expect(page.locator('#konten')).toContainText('Proyek ini belum memiliki baris.');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
