@@ -5,7 +5,9 @@ import { expect, type Page, test } from '@playwright/test';
 // first render and its one word said once, the shapes hidden from assistive technology and still under reduced motion, and a
 // link drawn as a button that stays a plain link.
 
-/** Presses the specimen's button and reads the region at the next frame and when its first shape arrives. The page is
+/** Presses the specimen's button and reads the region as it is first rendered and when its first shape arrives. The first
+    render is read by the observer that sees the region appear, not by an animation frame, which WebKit may run only after
+    the 300 ms have passed (PR #107's run 46187244957). The page is
     drawn only after its locale has loaded, so the specimen's button is awaited first; a specimen that is not there fails
     at once rather than leaving the promise unsettled. */
 async function load(page: Page): Promise<{ early: { role: string | null; text: string; shapes: number }; elapsed: number }> {
@@ -27,6 +29,12 @@ async function load(page: Page): Promise<{ early: { role: string | null; text: s
                 const shapes = () => specimen.querySelectorAll('[data-region-state="loading"] [data-slot="skeleton"]').length;
                 let early = { role: null as string | null, text: '', shapes: -1 };
                 const observer = new MutationObserver(() => {
+                    const region = specimen.querySelector('[data-region-state="loading"]');
+
+                    if (region && early.shapes === -1) {
+                        early = { role: region.getAttribute('role'), text: region.textContent, shapes: shapes() };
+                    }
+
                     if (shapes() > 0) {
                         observer.disconnect();
                         resolve({ early, elapsed: performance.now() - started });
@@ -35,10 +43,6 @@ async function load(page: Page): Promise<{ early: { role: string | null; text: s
 
                 observer.observe(document.body, { childList: true, subtree: true });
                 button.click();
-                requestAnimationFrame(() => {
-                    const region = specimen.querySelector('[data-region-state="loading"]');
-                    early = { role: region?.getAttribute('role') ?? null, text: region?.textContent ?? '', shapes: shapes() };
-                });
             }),
     );
 }
@@ -47,7 +51,7 @@ test('loads behind a skeleton only after 300 ms, its status line there from the 
     await page.goto('/__fixtures/komponen?bahasa=id');
     const result = await load(page);
 
-    // At the next frame: the live region exists and is empty, no shape, no word.
+    // At its first render: the live region exists and is empty, no shape, no word.
     expect(result.early).toEqual({ role: 'status', text: '', shapes: 0 });
     // The shapes come with the spinner's own 300 ms delay, not before.
     expect(result.elapsed).toBeGreaterThanOrEqual(290);

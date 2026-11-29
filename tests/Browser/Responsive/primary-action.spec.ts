@@ -9,7 +9,7 @@ const expect = base.configure({ timeout: 60_000 });
 // TL-11 (TASK-096 C; GAP-073; PT-03; §11; C1A-2; NAV-011; J-PRJ-01; J-FIN-03): on the phone PG-010's "Buat Proyek", PG-011's
 // next step and PG-045's "Catat Pembayaran" sit in the bottom action bar as PG-014's primary action does — one action, a touch
 // target, in view without scrolling and clear of the shell's bottom bar, opening what the desktop opens —; from 768 px the page
-// header holds it and no bar shows; none to whom lacks the capability; none while PG-010's empty list offers the action itself.
+// header holds it — PG-011's the journey card's *Berikutnya* (TASK-100) — and no bar shows; none to whom lacks the capability; none while PG-010's empty list offers the action itself.
 
 test.describe.configure({ timeout: 300_000 });
 
@@ -54,10 +54,10 @@ test.describe('on the phone with a coarse pointer', () => {
         await record.click();
         await page.waitForURL('**/keuangan/pembayaran/baru');
 
-        // The desktop's header opens the same next step.
+        // The desktop opens the same next step from the journey card's *Berikutnya* (DESIGN_SYSTEM's journey card; TASK-100).
         await page.setViewportSize({ width: 1280, height: 900 });
         await page.goto(`/proyek/${run.project ?? ''}`);
-        await expect(header(page).getByRole('link', { name: label, exact: true })).toHaveAttribute('href', href ?? '');
+        await expect(page.locator('[data-slot="journey"]').getByRole('link', { name: label, exact: true })).toHaveAttribute('href', href ?? '');
     });
 
     test('offers no primary action to whom lacks the capability, and none in a bar while PG-010\'s empty list offers it (AZ-01; C1A-2)', async ({ page, browser }) => {

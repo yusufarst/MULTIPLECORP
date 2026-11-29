@@ -27,7 +27,8 @@ test('CA-06 on PG-010: a project row shows its journey stage, its blocker marker
     await expect(row).toHaveCount(1);
     // The journey summary group arrives after the rows (QB-01): its stage with its step, the blocker marker and the next step.
     await expect(row).not.toContainText('Memuat tahap…');
-    await expect(row).toContainText(/\(langkah \d+ dari \d+\)/);
+    // K-6 (APPR-047; TASK-100): the row's stage indicator reads "Tahap n dari N".
+    await expect(row).toContainText(/Tahap \d+ dari \d+/);
     await expect(row).toContainText('Terhambat');
     await expect(row).toContainText(NEXT_STEP);
 });
@@ -55,11 +56,15 @@ test('CB-03 on PG-006: one company\'s receivables position among the period figu
 
     // The group's region, the outer of the two so named — its table's scrolling frame is a region of the same name (2.1.1).
     const figures = page.getByRole('region', { name: 'Angka Periode' }).first();
-    await expect(figures.locator('[data-slot="metric-strip"]')).toContainText('Piutang aktif');
-    await expect(figures.locator('[data-slot="metric-strip"]')).toContainText('Rp1.000.000');
+    // K-6 (APPR-047; TASK-100): the four figures as cards, the receivables position among them by its label.
+    const receivable = figures.locator('dl > div').filter({ has: page.getByRole('term').filter({ hasText: 'Piutang aktif' }) });
+    await expect(receivable).toHaveCount(1);
+    await expect(receivable.getByRole('definition').first()).toHaveText('Rp1.000.000');
     const ageing = figures.locator('[data-slot="ageing"]');
     await expect(ageing).toBeVisible();
-    // A chart of defined values: its amounts labelled on the bars and the same rows in its data table (VP-6; SLOP-34).
-    await expect(ageing.getByRole('table', { name: 'Tabel' }).getByRole('row').filter({ hasText: 'Rp1.000.000' })).toHaveCount(1);
-    await expect(ageing.locator('svg text').filter({ hasText: /Rp/ }).first()).toBeVisible();
+    // A chart of defined values (VP-6; SLOP-34), drawn as the pilot's labelled bars (APPR-042's slice 2; TASK-100): every
+    // age by its label with its amount as text, the invoice's Rp1,000,000 in exactly one of them; the bars carry no number.
+    const ages = ageing.getByRole('listitem');
+    await expect(ages).toHaveCount(6);
+    await expect(ages.filter({ hasText: 'Rp1.000.000' })).toHaveCount(1);
 });
