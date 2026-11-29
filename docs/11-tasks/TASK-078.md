@@ -43,7 +43,7 @@ Staging is the only place where the VPS's own hardware, TLS and the operator's c
 - **The second application watched** through every step and never stopped, reloaded, read or changed (INF-07; architecture challenge 16a)
 - **TLS and HSTS on the staging host**: the free certificate, plain HTTP redirected, HSTS at its configured stage and the static headers, the case SECURITY_TEST_MATRIX §9 leaves to the operator (SM-08; WS-06; H9-02)
 - **The provider features** (OPI-29; INF-08; GLC-24): each feature TASK-071 recorded as verified on the panel; every feature able to act on the host or its data — automation or AI assistance among them — confirmed off before production data exists, or its reach recorded and accepted by the Owner with the client; none relied on; the confirmation re-checked before production data in TASK-084 (CUT-02)
-- **INF-01**: the operator alone works on the VPS; no agent reaches staging, which agents meet only as CI's production-like stack (INFRASTRUCTURE §3)
+- **INF-01**: the operator alone works on the VPS; no agent reaches the VPS, the panel or staging's data, which agents meet only as CI's production-like stack (INFRASTRUCTURE §3) — the executor's browser use of the staging application under [DIR-152](../00-governance/DECISION_LOG.md#dir-152--the-owners-approval-of-the-executors-browser-use-of-the-staging-application-2026-11-29) excepted
 - **The removal**: the stack removed after the release's staging work, its synthetic data with it (CB-04); each later staging Task starts it again from the same definition
 - **The record**: each check in TEST_STRATEGY §16's form without secrets, with REL-03's step durations, the resource caps used and each provider feature's state
 
@@ -209,7 +209,7 @@ Staging is the only place where the VPS's own hardware, TLS and the operator's c
 4. Throughout, the second application keeps serving and nothing of it is stopped, reloaded, read or changed; the shared host proxy changes only by its tested reload (INF-07; RBK-06; architecture challenge 16a).
 5. The TLS and HSTS checks pass on the staging host (SM-08; WS-06).
 6. Every provider-side feature is recorded with its state, and every feature able to act on the host or its data is confirmed off, or its reach recorded and accepted by the Owner with the client (GLC-24; INF-08).
-7. No agent held any access to staging, the VPS or the panel during the Task (INF-01).
+7. No agent held any access to the VPS, the panel or staging's data during the Task — the executor's browser use of the staging application under DIR-152 excepted (INF-01).
 
 **TEST REQUIREMENTS:**
 
