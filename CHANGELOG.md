@@ -2,6 +2,10 @@
 
 Status: REVIEW | Updated: 2026-10-23 | Owner: Planning
 
+## Unreleased — 2026-11-29, TASK-104 — the redesign's gate record
+
+- Wrote `docs/08-testing/evidence/TASK-104_REDESIGN_GATE_RECORD.md` from the existing evidence (DIR-150): the release regression is this head's CI; E6, E7, E8 and the real-device and screen-reader checks recorded not done, TASK-104 BLOCKED on them. `tests/Browser/Responsive/areas.spec.ts` reads every axe audit at rest, the race of run 46195326089's first attempt.
+
 ## Unreleased — 2026-11-28, TASK-101, TASK-102 and TASK-103 — the other pages on the redesigned patterns
 
 - Audited the pages outside the four pilot areas on their branch `task/TASK-101-102-103-redesigned-pages`: they carry the redesign through the tokens, the skeleton, the *Menu* and the list pattern; *Cari*'s results region now loads behind a skeleton, not a spinner; the record is `docs/08-testing/evidence/CR-002_PAGES_AUDIT.md`.

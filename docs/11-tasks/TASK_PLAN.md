@@ -17,9 +17,9 @@ Baseline Total Tasks: 87
 Current Total Tasks: 104
 
 DONE: 93
-READY: 1
+READY: 0
 IN_PROGRESS: 1
-BLOCKED: 2
+BLOCKED: 3
 VERIFYING: 0
 TODO: 7
 SUPERSEDED: 0
@@ -29,7 +29,7 @@ Progress:
 Percentage: 89.4 %
 
 CURRENT TASK: TASK-078 — Staging stack, the two applications' isolation and the provider features IN_PROGRESS, the human operator's: staging deployed on 2026-11-22, its three findings fixed in the deployment definition, the Owner's decision on Coolify's network attachment and variables made — Raw Compose Deployment (DIR-137) —, its definition's change and the operator's read-only diagnostic pending (TASK-078's OPERATOR RECORD)
-NEXT READY TASK: TASK-104 — The redesign's gate — UI consistency, accessibility, localization, the responsive matrix, the release regression and the recorded validations (E6; E7; E8), Change 33 (APPR-052) — TASK-101–TASK-103 DONE; its validations need the Owner and the novice participants
+NEXT READY TASK: none — TASK-104, the redesign's gate (Change 33; APPR-052), BLOCKED on E6, E7 and E8: its automated part is the release regression of its head's CI, its gate record written from the existing evidence (DIR-150); the novice validation, the real-device and screen-reader checks and the Owner's visual verdict need the Owner and the participants, on staging once the operator's TASK-078 deploys the release candidate
 LAST TASK PLAN CHANGE: Change 33 of 2026-11-28 — the redesign's seven Tasks, TASK-098 to TASK-104, the Owner's APPR-052; the current total 97 → 104
 ADDITIONAL RECURRING PRODUCTION COST: 0 — target 0 (COST_POLICY)
 PAID SERVICE EXCEPTIONS: none (TestSprite only as DIR-083 OE-01 states; TASK-004)
@@ -261,7 +261,7 @@ The counters are computed by script from the list in §4 and reconcile with it.
 | [TASK-101](TASK-101.md) | Sales and billing on the redesigned patterns — quotations, commercial confirmation, invoices, billing, payments and customer credit | Module · UI | STANDARD | DONE | 034, 049, 053, 100 | 104 | NO | AGENT | NONE | YES |
 | [TASK-102](TASK-102.md) | Purchasing, receiving and the other warehouse pages on the redesigned patterns | Module · UI | STANDARD | DONE | 037, 039, 045, 100 | 104 | NO | AGENT | NONE | YES |
 | [TASK-103](TASK-103.md) | Administration, settings, records and reports on the redesigned patterns | Module · UI | STANDARD | DONE | 024, 025, 060, 100 | 104 | NO | AGENT | NONE | YES |
-| [TASK-104](TASK-104.md) | The redesign's gate — UI consistency, accessibility, localization, the responsive matrix, the release regression and the recorded validations (E6; E7; E8) | Verification · UI | HIGH | READY | 101, 102, 103 | 086 | NO | AGENT | NONE | YES |
+| [TASK-104](TASK-104.md) | The redesign's gate — UI consistency, accessibility, localization, the responsive matrix, the release regression and the recorded validations (E6; E7; E8) | Verification · UI | HIGH | BLOCKED — E6, E7 and E8 | 101, 102, 103 | 086 | NO | AGENT | NONE | YES |
 
 Stage: Foundation, Platform, Module (the modules in their workflows' order), Verification, Release, Operations. Executor: AGENT, an Execution Agent under this plan's rules; HUMAN OPERATOR, the named operator; OWNER, the Owner — with the client where the Task says so. DB impact: PROPOSED for the five schema Tasks, which create every table of DATABASE §4 expand-only — TASK-005 also the infrastructure stores outside the 125 business tables that [PERMISSIONS_MATRIX §7.2](../05-security/PERMISSIONS_MATRIX.md#72-table-classification) names: the session table, the credential-token store of SECURITY AU-11, the export requests of CONCURRENCY_IDEMPOTENCY H6-04 and the failed-job table, but not the queue, cache, lock and job-batch tables it also names, their stores being Valkey and V1 dispatching no framework batch —, and for TASK-013, which adds C-50's trigger, and TASK-058, which adds IX-13's two partial indexes deferred from TASK-005 (DIR-088), TASK-029, which seeds the fourteen rows of `document_types`, and TASK-030, which adds the type-free evidence identity index (DIR-089); NONE for every other Task, which uses those tables — a missing column is an executor discovery for Planning, never a silent schema change. A BLOCKED status names the input it waits on — an operator's, the Owner's or the client's input of [RELEASE_PLAN §9](../10-release/RELEASE_PLAN.md#9-the-go-live-checklist), a P11 question or DEP-05 (§2).
 

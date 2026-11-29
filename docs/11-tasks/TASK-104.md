@@ -4,7 +4,7 @@ Status: APPROVED | Updated: 2026-11-28 | Owner: Planning
 
 Approval: one of the seven Tasks of [TASK_PLAN §7](TASK_PLAN.md#7-controlled-task-plan-changes) Change 33, which the Owner approved explicitly ([APPR-052](../00-governance/DECISION_LOG.md#dir-148-and-appr-052--change-33-the-redesigns-seven-tasks-d-8s-minimum-corrections-and-the-release-freeze-exception-2026-11-28); DIR-148), within the approvals of CR-002's packages ([DECISION_LOG](../00-governance/DECISION_LOG.md#approval-register), APPR-044–APPR-051).
 
-**STATUS:** READY
+**STATUS:** BLOCKED — waiting on E6, E7 and E8
 
 **RISK CLASS:** HIGH
 
@@ -197,9 +197,9 @@ The redesign passes its gate: the UI consistency gate, WCAG 2.2 AA on every page
 - Browser evidence: the Browser tests above on Chromium and WebKit, as the pull request's checks show before the merge
 - Localization evidence: the changed templates in both languages
 - Cost evidence/exception if applicable: ADDITIONAL RECURRING COST CHANGE: NONE
-- Files changed: —
+- Files changed: `docs/08-testing/evidence/TASK-104_REDESIGN_GATE_RECORD.md` (new), this file, `docs/11-tasks/TASK_PLAN.md`, `docs/handoff/CURRENT_HANDOFF.md`; with it, in the same pull request, `tests/Browser/Responsive/areas.spec.ts` (every audit at rest) and DIR-150's record
 - Commit SHA: this branch's commits from `main`, the Owner's identity, no AI attribution
-- Notes: —
+- Notes: **From the existing evidence (DIR-150):** the gate record maps criteria 1–3 and 5 to the release regression of this head's fresh CI and to the records of TASK-098–TASK-103 — nothing passing run again without cause, the record unchanged after the run, the run named in the squash commit's message —; criterion 5 holds: the one application change outside `resources/` sends PG-018's deferred stock values only to an account holding `cost.view`, no calculation, permission, route or datum changed. **Not done, so not DONE (criterion 4):** E6, E7, the real-device and screen-reader checks and E8 need the Owner, the Admin Operasional validator and, if reasonably available, a warehouse/field user — by role, never by name, with synthetic data —, on staging once the operator's TASK-078 deploys the release candidate; the Task is BLOCKED on them and TASK-086 waits on it. **Combined pull request:** this record is a commit of its own after TASK-101–TASK-103's, so that one run on one head is the release regression both need (DIR-150).
 - Notes, DOD: each non-applicable item with its reason (DOD-03); the DONE update of TASK_PLAN, this file and CURRENT_HANDOFF (AICWDF §22.3)
 
 **SAFE NEXT TASK:**
