@@ -288,11 +288,19 @@ Found while proving these fixes, on a slow first start: `db`'s health check went
 
 *2026-11-28 — step 2 done: the credentials directory checked.* The operator ran a read-only listing of staging's credentials directory (owner, group, mode and size of each entry; no content read), the Owner's evidence sanitized: the directory and `superuser/`, `admin/` and `migration/` are present; the directory, `superuser/` and `admin/` are root's with mode `0700`, `migration/` uid 82's with `0500`; each of the six files — `username` and `password` in each — is present, non-empty and `0400`, root's in `superuser/` and `admin/`, uid 82's in `migration/`. This is the structure and the permissions COOLIFY_DEPLOYMENT §5 requires, and it is all it shows: it says nothing of the logins' validity, which `db-roles` and `migrate` prove at the deployment. No permission, owner or credential is changed or rotated on this evidence.
 
+*2026-11-29 — step 3 done: the resource's settings, and a backup before the deployment.* Operator-reported evidence, received from the Owner on 2026-11-29 and recorded as reported, sanitized, without a secret, host name, address, identifier or path; nothing in it was repeated or reached by an agent:
+
+- **Coolify's connection to the server:** its internal SSH connectivity restored; Coolify's connection and Docker validation PASS. External root SSH stays prohibited.
+- **The resource's settings** ([COOLIFY_DEPLOYMENT §5](../09-operations/COOLIFY_DEPLOYMENT.md#5-staging)): *Raw Compose Deployment* on; *Connect to predefined network* off; automatic deployment off; Coolify's domain mapping for `web` removed; `MULTIPLECORP_CREDENTIALS_DIR` set; `MULTIPLECORP_HOST` verified; none of the six database variables — `DB_SUPERUSER`, `DB_SUPERUSER_PASSWORD`, `DB_MIGRATION_USERNAME`, `DB_MIGRATION_PASSWORD`, `DB_ADMIN_USERNAME`, `DB_ADMIN_PASSWORD` — present.
+- **The volumes:** the four persistent volumes — `cache-data`, `db-data`, `public` and `storage` — verified, and isolated from any other application's; they are checked again after step 4's deployment.
+- **The host patches:** both matched the repository's files; every dependency check passed; both moved to a recoverable private backup, off the paths they occupied. No Docker or proxy restart was needed.
+- **The backup before the deployment:** staging's existing `APP_KEY` checked consistent and its key-register entry recorded privately; a backup of the database and the application files VERIFIED, every checksum verified, its cleanup OK, the disk at 4 % used; completed at 13:34 WIB. The restore drill and the off-server copy were **NOT RUN** — TASK-081's, never taken from this backup (GLC-19).
+
 **The operator's steps** are the Owner's, given one at a time with sanitized output, in this order:
 
 1. A read-only diagnostic of the proxy's facts, the staging labels, networks and volumes, the redirect and the content security policy header — **done on 2026-11-28**, recorded above.
 2. The credentials directory of the former steps, unchanged — **checked on 2026-11-28**, recorded above ([COOLIFY_DEPLOYMENT §5](../09-operations/COOLIFY_DEPLOYMENT.md#5-staging)).
-3. In the resource: *Raw Compose Deployment* on, no domain entered for `web`, `MULTIPLECORP_CREDENTIALS_DIR` set, the six variables deleted, the host patches removed.
+3. In the resource: *Raw Compose Deployment* on, no domain entered for `web`, `MULTIPLECORP_CREDENTIALS_DIR` set, the six variables deleted, the host patches removed — **done on 2026-11-29**, with a verified backup before the deployment, recorded above.
 4. The deployment of the merge commit of this change and §5's checks after a deployment, with the proxy's redirect and certificate.
 
 **SAFE NEXT TASK:**

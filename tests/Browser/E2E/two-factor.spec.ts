@@ -72,10 +72,13 @@ async function enrolNewDevice(page: Page): Promise<void> {
     await expect(proceed).toBeEnabled();
     await proceed.click();
     await page.waitForURL((url) => ['/beranda', '/pekerjaan'].includes(url.pathname));
+    // The landed page's groups loaded before Back, as after signing in (account-fixtures.ts): run 46218522704 pressed Back on
+    // WebKit while they loaded, which cancelled them, and the document's way back took over 5 s to follow its redirect.
+    await expect(page.locator('[data-region-state="loading"]')).toHaveCount(0, { timeout: 60_000 });
 
-    // Back never brings the codes again: whatever page it shows holds none of them.
+    // Back never brings the codes again: whatever page it shows holds none of them, read once its navigation has finished.
     await page.goBack();
-    await expect(page.locator('body')).not.toContainText(codes[0] ?? '-');
+    await expect(page.locator('body')).not.toContainText(codes[0] ?? '-', { timeout: 30_000 });
     const shown = await page.locator('body').innerText();
     for (const code of codes) {
         expect(shown, 'a recovery code shown again').not.toContain(code);
