@@ -301,7 +301,7 @@ Found while proving these fixes, on a slow first start: `db`'s health check went
 1. A read-only diagnostic of the proxy's facts, the staging labels, networks and volumes, the redirect and the content security policy header — **done on 2026-11-28**, recorded above.
 2. The credentials directory of the former steps, unchanged — **checked on 2026-11-28**, recorded above ([COOLIFY_DEPLOYMENT §5](../09-operations/COOLIFY_DEPLOYMENT.md#5-staging)).
 3. In the resource: *Raw Compose Deployment* on, no domain entered for `web`, `MULTIPLECORP_CREDENTIALS_DIR` set, the six variables deleted, the host patches removed — **done on 2026-11-29**, with a verified backup before the deployment, recorded above.
-4. The deployment of the merge commit of this change and §5's checks after a deployment, with the proxy's redirect and certificate.
+4. The deployment of the merge commit of this change and §5's checks after a deployment, with the proxy's redirect and certificate — the release candidate `main` at `4b4ae772`, PR #109's merge of 2026-11-29, which carries this change (DIR-151).
 
 **SAFE NEXT TASK:**
 
