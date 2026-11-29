@@ -13,12 +13,11 @@ import { Search } from 'lucide-react';
 import { type KeyboardEvent, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import { PageHeader } from '@/components/page-header';
-import { RegionEmpty } from '@/components/region-state';
+import { RegionEmpty, RegionLoading } from '@/components/region-state';
 import { ScanNotice, useScanGuard } from '@/components/scan-field';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
-import { Spinner } from '@/components/ui/spinner';
 import { lookUpOutcome, type ScanMatch, type ScanOutcome } from '@/features/inv/scan-client';
 import AppShell from '@/layouts/AppShell';
 import { type TranslationKey, useTranslation } from '@/lib/i18n';
@@ -325,11 +324,8 @@ export default function Cari({ can }: Props) {
                     </InputGroup>
                     <p role="status" className="text-caption text-text-secondary empty:hidden">{loading ? null : notice}</p>
                 </div>
-                {loading && (
-                    <div data-region-state="loading" className="flex items-center gap-2 text-caption text-text-tertiary">
-                        <Spinner label={t('states.loading')} size="sm" />
-                    </div>
-                )}
+                {/* K-5: the results are a region that loads — a skeleton after 300 ms, announced once. */}
+                {loading && <RegionLoading lines={2} />}
                 {scanned !== null && <Candidates scanned={scanned} />}
                 {exact.length > 0 && (
                     <section aria-labelledby="hasil-kode" data-slot="search-exact" className="flex min-w-0 flex-col gap-2">

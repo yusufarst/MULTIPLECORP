@@ -1,0 +1,73 @@
+Owner directive received in session during execution, 2026-11-29 (WIB), Claude Code Desktop on the Owner's workstation, transcribed as received.
+
+TASK
+IMMEDIATE RESUME — ACCELERATED FULL V1 PRODUCTION DELIVERY
+
+READ
+AGENTS.md
+CURRENT_HANDOFF.md
+TASK_PLAN.md
+DECISION_LOG.md
+RELEASE_PLAN.md
+Applicable deployment and operator runbooks.
+Reuse existing context and verified evidence.
+
+GOAL
+I explicitly lift the MULTIPLECORP development HOLD.
+My highest priority is FULL V1 production availability
+for real clients on November 30, 2026.
+
+I personally triggered the additional failed-job rerun
+on PR #108. Record this accurately as my confirmation
+and acceptance of that additional CI attempt.
+
+PREREQUISITES / HOLDS
+- Additional cost Rp0.
+- No additional laptop or VPS RAM.
+- No Docker Desktop.
+- Protect BantuKasir and all existing services.
+- Shared firewall, Traefik and certificate changes
+  remain restricted.
+- No new Tasks or planning cycles.
+- All VPS and deployment actions remain human-operated.
+
+DO
+1. Verify latest HEAD and PR #108.
+2. Reuse successful CI run 46195326089 attempt 2.
+   Do not repeat passing verification without cause.
+3. Resolve remaining material review findings through
+   the shortest targeted verification possible.
+4. Merge #108 when eligible.
+5. Immediately reuse existing implementations of
+   TASK-101, TASK-102 and TASK-103.
+   Preserve approved Task boundaries.
+6. Complete TASK-104 using existing valid evidence.
+7. Accelerate the remaining operator Tasks alongside
+   development wherever dependencies permit.
+8. Give me one consolidated, actionable operator
+   procedure covering the remaining production path.
+9. Remove all unnecessary waiting, optional testing,
+   cosmetic refinement, repeated reviews and audits.
+10. Continue autonomously without routine confirmation.
+
+VERIFY
+- Exact release candidate and mandatory gates.
+- Authorization and company isolation.
+- Financial and inventory integrity.
+- Backup, off-server recovery and restore evidence.
+- Production isolation, HTTPS, monitoring and UAT.
+- Never fabricate PASS, DONE or operational evidence.
+
+STOP IF
+- A genuine release-blocking defect requires my decision.
+- An irreversible production action requires me.
+- Shared infrastructure or BantuKasir is at risk.
+- Further CI authorization is required.
+
+UPDATE
+Record this Owner directive through existing change
+control without opening another Task.
+Report in Indonesian using FAST BUILD PROGRESS.
+Prioritize actual production delivery over narration.
+Do not promise an unverified release date.
+Resume immediately.

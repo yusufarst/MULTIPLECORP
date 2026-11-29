@@ -4,7 +4,7 @@ Status: APPROVED | Updated: 2026-11-28 | Owner: Planning
 
 Approval: one of the seven Tasks of [TASK_PLAN §7](TASK_PLAN.md#7-controlled-task-plan-changes) Change 33, which the Owner approved explicitly ([APPR-052](../00-governance/DECISION_LOG.md#dir-148-and-appr-052--change-33-the-redesigns-seven-tasks-d-8s-minimum-corrections-and-the-release-freeze-exception-2026-11-28); DIR-148), within the approvals of CR-002's packages ([DECISION_LOG](../00-governance/DECISION_LOG.md#approval-register), APPR-044–APPR-051).
 
-**STATUS:** READY
+**STATUS:** DONE
 
 **RISK CLASS:** STANDARD
 
@@ -173,19 +173,19 @@ The pages of the sales and billing pages — quotations (TASK-033), commercial c
 
 **TEST CHECKLIST:**
 
-- [ ] Lint: Pint and ESLint in this head's CI (TL-01)
-- [ ] Typecheck: PHPStan and TypeScript in this head's CI (TL-02)
-- [ ] Relevant automated tests: the frontend and Browser tests above in this head's CI
-- [ ] Authorization: the route audit (TL-07) and every denial suite unchanged and green
-- [ ] Route integrity: N/A — no route added or changed
-- [ ] Interaction behavior: the Browser tests above
-- [ ] Browser E2E if required: on Chromium and WebKit (TL-09)
-- [ ] Responsive/adaptive if required: the band edges and the labelled-rows thresholds (TL-11)
-- [ ] Visual breathing room/density if UI: against §5 and §§9–10; the density decisions (the 12 px floor, the 20/28 title) the Owner's, at the walkthrough
-- [ ] Production build: TL-13 in this head's CI
-- [ ] Security checks if required: no capability change; nothing shown that the account may not read
-- [ ] Database safety review: no schema change, no migration, no write path; production not touched
-- [ ] Final diff review: ER-06's independent review within DIR-096's bounded loop
+- [x] Lint: Pint and ESLint in this head's CI (TL-01)
+- [x] Typecheck: PHPStan and TypeScript in this head's CI (TL-02)
+- [x] Relevant automated tests: the frontend and Browser tests above in this head's CI
+- [x] Authorization: the route audit (TL-07) and every denial suite unchanged and green
+- [x] Route integrity: N/A — no route added or changed
+- [x] Interaction behavior: the Browser tests above
+- [x] Browser E2E if required: on Chromium and WebKit (TL-09)
+- [x] Responsive/adaptive if required: the band edges and the labelled-rows thresholds (TL-11)
+- [x] Visual breathing room/density if UI: against §5 and §§9–10; the density decisions (the 12 px floor, the 20/28 title) the Owner's, at the walkthrough
+- [x] Production build: TL-13 in this head's CI
+- [x] Security checks if required: no capability change; nothing shown that the account may not read
+- [x] Database safety review: no schema change, no migration, no write path; production not touched
+- [x] Final diff review: ER-06's independent review within DIR-096's bounded loop
 
 **COMPLETION EVIDENCE:**
 
@@ -196,9 +196,9 @@ The pages of the sales and billing pages — quotations (TASK-033), commercial c
 - Browser evidence: the Browser tests above on Chromium and WebKit, as the pull request's checks show before the merge
 - Localization evidence: the changed templates in both languages
 - Cost evidence/exception if applicable: ADDITIONAL RECURRING COST CHANGE: NONE
-- Files changed: —
+- Files changed: none beyond the foundation, the navigation and the list pattern; `docs/08-testing/evidence/CR-002_PAGES_AUDIT.md`
 - Commit SHA: this branch's commits from `main`, the Owner's identity, no AI attribution
-- Notes: —
+- Notes: **The audit found no page of this scope to change**: its record lists go through `DataList` or `DataTable`, none draws a spinner outside a button, none has a deferred group of its own; the redesign reaches them through the tokens and the skeleton (TASK-098), the *Menu* (TASK-099) and the list pattern (TASK-100). No old specification of these pages failed in the pilot's runs; the layers of this pull request's CI are the proof, none weakened. Expenses and other cash (PG-049) and the quotations, invoices, billing, payments, settlements and customer credit are in the table. Not done and recorded as such: the novice validation (E6, E7), real devices and screen readers, the visual verdict (E8) — TASK-104's gate.
 - Notes, DOD: each non-applicable item with its reason (DOD-03); the DONE update of TASK_PLAN, this file and CURRENT_HANDOFF (AICWDF §22.3)
 
 **SAFE NEXT TASK:**

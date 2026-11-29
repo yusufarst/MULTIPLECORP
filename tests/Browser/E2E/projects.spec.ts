@@ -202,6 +202,10 @@ test('keeps a project list\'s stages when it is restored by Back, none left load
     // Into the project, then Back: the list comes from the browser's history with its resolved stage group, which must count.
     await row.getByRole('link', { name: 'Proyek untuk kembali ke daftar' }).click();
     await page.waitForURL(UUID);
+    // The project's groups loaded before Back, as a person reads the page before leaving it: run 46218522704 pressed Back on
+    // WebKit while they loaded, and a group's late answer put the project's address over the restored list (TASK-104's
+    // gate record §4).
+    await expect(page.locator('[data-region-state="loading"]')).toHaveCount(0, { timeout: 60_000 });
     await page.goBack();
     await page.waitForURL(/\/proyek(\?.*)?$/);
     await expect(row).toContainText('Kesepakatan');

@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect as base, type Page, test } from '@playwright/test';
 
+import { atRest } from '../evidence-fixtures';
 import { importRun } from '../import-fixtures';
 import { projectRun, type ProjectRun } from '../project-fixtures';
 import { searchStock, stockRun } from '../stock-fixtures';
@@ -41,15 +42,20 @@ test('Beranda: the four KPIs as cards with the link to the details, and no axe v
     }
 
     await expect(page.getByRole('link', { name: 'Rincian angka' })).toBeVisible();
+    // Each audit reads the page at rest: run 46195326089's first attempt measured a row of Pekerjaan mid-fade — its date in
+    // --color-text-tertiary (#6b6d73) at about 96 % opacity, #707278 on the canvas, 4.48:1 —, never the colour at rest.
+    await atRest(page);
     expect((await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations).toEqual([]);
 
     await page.goto('/pekerjaan');
     await expect(page.getByRole('heading', { name: 'Pekerjaan', level: 1 })).toBeVisible();
     await expect(page.locator('[data-region-state="loading"]')).toHaveCount(0);
+    await atRest(page);
     expect((await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations).toEqual([]);
 
     await page.goto('/tinjauan');
     await expect(page.getByRole('region', { name: 'Kondisi yang Masih Terbuka' })).toBeVisible();
+    await atRest(page);
     expect((await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations).toEqual([]);
 });
 

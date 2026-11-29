@@ -47,11 +47,21 @@ export function uniquePhoto(): Buffer {
 
 /** Waits for every running animation and transition — the sheet's reveal among them — to finish, so a measurement such
     as the contrast check reads the page at rest, never a colour mid-fade. A dialog opened just now starts its reveal
-    only when its starting style leaves on a following frame, so two frames pass before the running ones are read. */
+    only when its starting style leaves on a following frame, so two frames pass before the running ones are read. Only
+    what is rendered is waited for: an animation in skipped content — a closed panel's `hidden="until-found"`, which
+    Chromium renders as `content-visibility: hidden` — does not run until the panel opens, so its end never comes (run
+    46218522704: Beranda's closed operations panel held a fade-in, and the wait outlasted the test). */
 export async function atRest(page: Page): Promise<void> {
     await page.evaluate(async () => {
         await new Promise((resolve) => { requestAnimationFrame(() => { requestAnimationFrame(resolve); }); });
-        const finite = document.getAnimations().filter((animation) => animation.effect?.getTiming().iterations !== Infinity);
+        const finite = document.getAnimations().filter((animation) => {
+            if (animation.effect?.getTiming().iterations === Infinity) {
+                return false;
+            }
+            const target = animation.effect instanceof KeyframeEffect ? animation.effect.target : null;
+
+            return !(target instanceof Element) || target.checkVisibility();
+        });
         await Promise.all(finite.map((animation) => animation.finished.catch(() => undefined)));
     });
 }
