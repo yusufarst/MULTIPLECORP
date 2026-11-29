@@ -1,6 +1,7 @@
 import { Plus, Search } from 'lucide-react';
 import { type ReactNode, type RefObject, useMemo } from 'react';
 
+import type { FieldControlProps } from '@/components/form';
 import { Mark } from '@/components/status-badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -23,7 +24,9 @@ import { SCAN_TARGET } from '@/lib/scanner';
 // exact code match first with the mark "Kode Cocok", at most 20 rows, MSG-23's cut notice; a name search waits
 // for three letters or digits (MSG-24) while a code is looked up exactly; the term at most 100 characters. In a
 // form picker an empty answer reads "Tidak ditemukan." with "Buat {Objek}" where the account may create. The
-// field accepts scans as an exact lookup (§13.2); no recent searches are kept in the browser.
+// field accepts scans as an exact lookup (§13.2); no recent searches are kept in the browser. Opened before a term is
+// typed it says MSG-24 rather than show an empty list; inside a FormField it takes the field's id, its required state
+// and its description, so the visible label, the required marker and the error belong to the input (WCAG 1.3.1; 3.3.2).
 export const LOOKUP_ROWS = 20;
 export const LOOKUP_MIN_NAME = 3;
 export const LOOKUP_MAX_TERM = 100;
@@ -47,6 +50,7 @@ export function Lookup({
     notice,
     short: answered,
     inputRef,
+    control,
 }: {
     label: string;
     term: string;
@@ -66,6 +70,8 @@ export function Lookup({
     /** The server's word that the term has no trigram (MSG-24; PF-23); the field's own rule until it answers. */
     short?: boolean;
     inputRef?: RefObject<HTMLInputElement | null>;
+    /** The enclosing FormField's control: its id, `aria-required`, `aria-invalid`, `aria-describedby` and `disabled`. */
+    control?: FieldControlProps;
 }) {
     const { t } = useTranslation();
     // A stable list while the server's answer is unchanged: the primitive resynchronizes on a new `items`.
@@ -90,6 +96,7 @@ export function Lookup({
         >
             <ComboboxInput
                 ref={inputRef}
+                {...control}
                 aria-label={label}
                 placeholder={placeholder}
                 maxLength={LOOKUP_MAX_TERM}
@@ -108,7 +115,7 @@ export function Lookup({
                 </InputGroupAddon>
             </ComboboxInput>
             <ComboboxContent aria-busy={loading || undefined}>
-                {short && <p className="px-3 pt-3 text-caption text-text-secondary">{t('messages.msg_24')}</p>}
+                {(short || term.trim() === '') && <p className="px-3 pt-3 text-caption text-text-secondary">{t('messages.msg_24')}</p>}
                 {notice !== undefined && notice !== null && (
                     <p role="status" className="px-3 pt-3 text-caption text-text-primary">
                         {notice}

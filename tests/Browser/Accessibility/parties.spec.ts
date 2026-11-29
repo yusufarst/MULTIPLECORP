@@ -23,7 +23,15 @@ for (const width of [390, 1280]) {
         const stamp = String(Date.now());
 
         await page.goto('/__fixtures/formulir-pihak');
-        await page.getByTestId('project-form').getByRole('combobox', { name: 'Klien' }).fill(`Klien Aksesibel ${stamp}`);
+        // The client's lookup carries its form field's visible label, its required marker and `aria-required` (WCAG 1.3.1;
+        // 3.3.2; TASK-104's corrective batch, staging finding F1), and, opened before a term is typed, says MSG-24 rather
+        // than show an empty list (F2).
+        const clientField = page.getByTestId('project-form').getByRole('combobox', { name: 'Klien' });
+        await expect(clientField).toHaveAttribute('aria-required', 'true');
+        await expect(page.locator(`label[for="${(await clientField.getAttribute('id')) ?? ''}"]`)).toContainText('(wajib)');
+        await clientField.click();
+        await expect(page.getByText('Ketik minimal 3 huruf atau angka untuk mencari nama. Kode dicari persis.')).toBeVisible();
+        await clientField.fill(`Klien Aksesibel ${stamp}`);
         await page.getByRole('button', { name: 'Buat Klien' }).click();
         const sheet = page.getByRole('dialog', { name: 'Buat Klien' });
         await sheet.getByLabel(/^Nama unit/).fill('Unit Aksesibel');

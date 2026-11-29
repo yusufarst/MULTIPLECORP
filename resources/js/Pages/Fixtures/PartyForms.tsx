@@ -36,7 +36,9 @@ export default function PartyFormsFixture() {
                         <FormField label={t('forms.more_details')}>
                             {(control) => <Input {...control} value={projectNote} onChange={(event) => { setProjectNote(event.target.value); }} />}
                         </FormField>
-                        <PartyLookup type="client" label={t('glossary.gl_048')} value={client} onChoose={(next) => { setClient(next); setCreated(null); }} canCreate={canCreate} onCreate={(name) => { setCreatingClient({ name, key: Date.now() }); }} />
+                        <FormField label={t('glossary.gl_048')} required>
+                            {(control) => <PartyLookup type="client" label={t('glossary.gl_048')} control={control} value={client} onChoose={(next) => { setClient(next); setCreated(null); }} canCreate={canCreate} onCreate={(name) => { setCreatingClient({ name, key: Date.now() }); }} />}
+                        </FormField>
                         <ul role="list" data-testid="client-chosen" className="flex flex-col gap-1">
                             {(chosen.length > 0 ? chosen : client === null ? [] : [client.label]).map((label) => (
                                 <li key={label} className="text-body text-text-primary">
