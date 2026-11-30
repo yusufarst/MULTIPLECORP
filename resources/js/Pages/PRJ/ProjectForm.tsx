@@ -349,17 +349,15 @@ export default function ProjectForm({ companies, project, client, today }: Props
                             </NativeSelect>
                         ))}
                     </FormField>
-                    <div id="field-klien" className="flex min-w-0 flex-col gap-1">
-                        {confirmed ? (
-                            <FormField label={t('projects.field.client')}>
-                                {(control) => <Input {...control} value={chosenClient?.label ?? ''} readOnly />}
-                            </FormField>
+                    {/* The client is required: its visible label, marker and error belong to the lookup's input (WCAG 3.3.2). */}
+                    <FormField label={t('projects.field.client')} required id="field-klien" error={error('klien')} className="min-w-0">
+                        {(control) => (confirmed ? (
+                            <Input {...control} value={chosenClient?.label ?? ''} readOnly />
                         ) : (
-                            <PartyLookup type="client" label={t('projects.field.client')} value={chosenClient} onChoose={chooseClient} canCreate={canCreateClient}
+                            <PartyLookup type="client" label={t('projects.field.client')} control={control} value={chosenClient} onChoose={chooseClient} canCreate={canCreateClient}
                                 onCreate={(name) => { setCreating({ name, key: Date.now() }); }} />
-                        )}
-                        {error('klien') !== undefined && <p className="text-caption text-danger-fg">{error('klien')}</p>}
-                    </div>
+                        ))}
+                    </FormField>
                     <div className="grid min-w-0 gap-4 md:grid-cols-3">
                         <FormField label={t('projects.field.unit')} id="field-unit" error={error('unit')} dependsOn={chosenClient === null ? t('projects.field.client') : undefined}
                             help={t('projects.form.activation')}>

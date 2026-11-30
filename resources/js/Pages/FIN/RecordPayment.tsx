@@ -182,10 +182,9 @@ export default function RecordPayment({ companies, company, client, origin, invo
                                     </NativeSelect>
                                 )}
                             </FormField>
-                            <div id="field-klien" className="flex min-w-0 flex-col gap-1">
-                                <PartyLookup type="client" label={t('payments.field.client')} value={chosenClient} onChoose={chooseClient} canCreate={false} onCreate={() => undefined} />
-                                {record.errors.klien !== undefined && <p className="text-caption text-danger-fg">{record.errors.klien}</p>}
-                            </div>
+                            <FormField label={t('payments.field.client')} required id="field-klien" error={record.errors.klien} className="min-w-0">
+                                {(control) => <PartyLookup type="client" label={t('payments.field.client')} control={control} value={chosenClient} onChoose={chooseClient} canCreate={false} onCreate={() => undefined} />}
+                            </FormField>
                             <BusinessDateControl today={today} value={date} onChange={setDate} />
                             {record.errors.tanggal !== undefined && <p className="text-body text-danger">{record.errors.tanggal}</p>}
                             <FormField label={t('pages.pg_046.amount')} required error={record.errors.jumlah}>

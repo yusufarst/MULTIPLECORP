@@ -6,7 +6,7 @@
 // second submission names each with its reason (PF-21; IP-05).
 import { type ReactNode, useRef, useState } from 'react';
 
-import { FormField, FormSection } from '@/components/form';
+import { type FieldControlProps, FormField, FormSection } from '@/components/form';
 import { Lookup, type LookupGroup, type LookupResult } from '@/components/lookup';
 import { DuplicateWarning, type DuplicateMatch } from '@/components/notices';
 import { type Answer, OutcomeMessage } from '@/components/outcome-message';
@@ -299,6 +299,7 @@ export function PartyLookup({
     onChoose,
     canCreate,
     onCreate,
+    control,
 }: {
     type: 'client' | 'supplier';
     label: string;
@@ -307,6 +308,8 @@ export function PartyLookup({
     canCreate: boolean;
     /** Opens the creation with the term kept (D-DS-21). */
     onCreate: (term: string) => void;
+    /** The enclosing FormField's control, so its label and required state belong to the input. */
+    control?: FieldControlProps;
 }) {
     const { t } = useTranslation();
     const found = usePartySearch(type);
@@ -323,6 +326,7 @@ export function PartyLookup({
             loading={found.loading}
             value={value}
             onChoose={onChoose}
+            control={control}
             {...(canCreate ? { create: { object, onCreate: () => { onCreate(found.term.trim()); } } } : {})}
         />
     );

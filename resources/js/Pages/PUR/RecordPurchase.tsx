@@ -150,8 +150,8 @@ export default function RecordPurchase({ companies, company, project, supplement
                     )}
                     <div className="flex min-w-0 flex-wrap items-start gap-4">
                         <FormField label={t('purchases.field.supplier')} required error={errors.pemasok} className="min-w-0 md:w-96">
-                            {() => (
-                                <PartyLookup type="supplier" label={t('purchases.field.supplier')} value={supplier} canCreate={can.new_supplier}
+                            {(control) => (
+                                <PartyLookup type="supplier" label={t('purchases.field.supplier')} control={control} value={supplier} canCreate={can.new_supplier}
                                     onChoose={(next) => { setSupplier(next); touch(); }}
                                     onCreate={(name) => { setCreating({ key: Date.now(), name }); }} />
                             )}

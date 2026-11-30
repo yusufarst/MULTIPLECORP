@@ -53,9 +53,16 @@ async function typeDay(page: Page, label: string, day: string): Promise<void> {
 /**
  * A filter changed through the page's own control, then its address and the deferred `tables` reload that follows it
  * (PT-19): a field typed while that reload lands is re-rendered under the typing — WebKit lost a typed day so —, so
- * the next field is typed only once the page has settled.
+ * the next field is typed only once the page has settled. A change to the value the address already carries — the
+ * range's end typed as today on a month's last day, when "Bulan Ini"'s end is today — sends no visit, so none is awaited.
  */
 async function filtered(page: Page, change: () => Promise<void>, address: RegExp): Promise<void> {
+    if (address.test(page.url())) {
+        await change();
+
+        return;
+    }
+
     const tables = page.waitForResponse((response) => response.request().headers()['x-inertia-partial-data'] === 'tables' && address.test(response.url()));
     await change();
     await page.waitForURL(address);

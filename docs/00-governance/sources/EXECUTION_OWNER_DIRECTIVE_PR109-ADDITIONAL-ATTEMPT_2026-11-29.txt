@@ -1,0 +1,39 @@
+Owner directive received in session during execution, 2026-11-29 (WIB), Claude Code Desktop on the Owner's workstation, transcribed as received.
+
+TASK
+Finalize PR #109 and unblock TASK-078 deployment.
+
+READ
+DIR-127, DIR-150, TASK-078, TASK-104 and CURRENT_HANDOFF.
+
+GOAL
+Merge the verified release candidate without another CI cycle.
+
+DO
+- Owner explicitly accepts the additional completed CI
+  attempt for run 46235386395, attempt 2, on 3d94a96a.
+- Confirm all eight jobs passed.
+- Diagnose the preceding responsive failure from its logs.
+- Confirm no material defect or weakened acceptance gate.
+- Resolve the recorded WebKit Back observation against
+  the approved acceptance criteria.
+- Record the additional-attempt authorization as required.
+- Verify the final delta, Codex status and all merge gates.
+- Squash-merge PR #109 using its exact verified head
+  only if all mandatory gates are satisfied.
+- Verify the resulting main tree matches the tested tree.
+- Provide the final deployment SHA for TASK-078 step 4.
+
+HOLDS
+No further CI rerun without explicit authorization.
+No new Task.
+No force push.
+No VPS access.
+No shared infrastructure changes.
+No redundant full review.
+
+UPDATE
+Report final merge SHA, CI evidence, DONE counter
+and the next operator action in Indonesian.
+
+Proceed immediately wherever authorized.

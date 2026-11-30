@@ -1,0 +1,83 @@
+Owner authorization and approval received in session during execution, 2026-11-29 (WIB), Claude Code Desktop on the Owner's workstation, transcribed as received. The message's Phase A (the executor's private local memory of the shared host), its prerequisites and its report list concern private infrastructure records kept outside the repository and are omitted; its Phase B, its holds and the Owner's approval of the executor's question follow verbatim.
+
+PHASE B — STAGING BROWSER AUTOMATION
+
+After successful completion of Phase A, continue with
+the separate staging browser automation authorization.
+
+The Owner authorizes browser-based simulation against
+MULTIPLECORP staging using synthetic data only.
+
+This does not authorize VPS SSH, Coolify administration,
+production access, database administration, destructive
+operations or BANTUKASIR interaction.
+
+1. BROWSER CONNECTION
+
+   Discover available Playwright MCP, browser connectors
+   or existing Playwright tooling.
+
+   Use an existing authenticated MULTIPLECORP staging
+   browser session if safely supported.
+
+   If login is required, request that the Owner completes
+   login directly in the browser.
+
+   Do not read, export or copy saved passwords,
+   authentication tokens or session cookies.
+
+   Continue autonomously after authentication.
+
+2. STAGING BOOTSTRAP
+
+   Inspect available synthetic master data and existing
+   staging configuration through ordinary application UI.
+
+   Reuse existing synthetic records.
+
+   Prepare permitted synthetic configuration through
+   normal product workflows.
+
+   numbering:go-live is an operator-only, one-time command.
+
+   Do not execute it, bypass it, edit database state
+   directly or represent staging initialization as
+   production GO.
+
+3. BUSINESS-FLOW SIMULATION
+
+   Exercise the approved application workflows using
+   existing contracts, scenarios and synthetic fixtures.
+
+   Use sequential, bounded browser execution.
+   Avoid intensive parallel workloads.
+   Do not perform load tests.
+   Do not send real external emails or notifications.
+
+7. HUMAN VALIDATION
+
+   Playwright is preparatory functional evidence.
+
+   It does not replace:
+   - E6 and E7 novice validation.
+   - E8 Owner visual verdict.
+   - Mandatory real-device validation.
+   - Mandatory screen-reader validation.
+   - Human UAT and client acceptance.
+
+HOLDS
+
+- Production remains NO-GO.
+- No VPS SSH or Coolify access by agents.
+- No destructive volume or database operations.
+- No unauthorized numbering:go-live.
+- No private infrastructure information in GitHub.
+- No fabricated acceptance evidence.
+
+The executor's question, 2026-11-29:
+
+Apakah Anda menyetujui DIR-152, yaitu agent boleh memakai aplikasi staging lewat browser saja dengan data sintetis dan login oleh Anda? Pilihannya: setuju DIR-152, atau tidak dan staging tetap manual.
+
+The Owner's answer:
+
+Setuju DIR-152
