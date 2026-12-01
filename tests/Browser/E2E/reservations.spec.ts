@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 
+import { onProject } from '../journey-b3-fixtures';
 import { reservationRun } from '../reservation-fixtures';
 
 // TL-09 (TASK-038; J-INV-02; CJ-01's reservation step; criteria 1, 2, 6): "Reservasi" from PG-011's *Item dan pemenuhan*
@@ -33,10 +34,8 @@ test('reserves from Item dan pemenuhan, refused above the availability with it i
     const content = page.locator('#konten');
     // The journey's deferred groups land after each visit of it; a quantity is typed once they have, as WebKit lost one filled while they did.
     const groups = (): Promise<unknown> => Promise.all(['history', 'predicates', 'documents'].map((group) => page.waitForResponse(async (response) => (await response.request().headerValue('x-inertia-partial-data')) === group)));
-    const loaded = groups();
 
-    await page.goto(`/proyek/${run.project}`);
-    await loaded;
+    await onProject(page, run.project);
     const line = page.getByRole('list', { name: 'Baris terkonfirmasi' }).locator('[data-line="1"]');
     await line.getByRole('button', { name: 'Reservasi' }).click();
     const dialog = page.getByRole('alertdialog');
