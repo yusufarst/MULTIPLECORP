@@ -77,3 +77,39 @@ Push, pembukaan PR, dan CI remote tetap HOLD sampai consolidated diff diperiksa 
 Rollback, redeployment, RBK-05, bypass REL-09/HO-34, akses VPS dan perubahan jadwal backup tetap belum diotorisasi.
 Setelah batch lokal selesai, laporkan exact HEAD, daftar perubahan, hasil tes lokal, diff stat, blocker tersisa, dan rekomendasi tindakan berikutnya.
 Pertahankan MULTIPLECORP — FAST BUILD PROGRESS.
+
+=== Message 3 ===
+
+Ya, izinkan
+
+=== Message 4 ===
+
+MULTIPLECORP — CORRECTIVE BATCH AUTHORIZED
+Saya mengotorisasi satu corrective batch dan satu siklus CI retest untuk PR #111.
+Second Review telah memverifikasi langsung GitHub:
+
+* HEAD b8d4e75b.
+* CI 46622314965: 7/8 PASS.
+* Seluruh browser gates PASS.
+* Secret-like scan PASS.
+* Satu kegagalan TL-14 akibat advisory cross-spawn GHSA-ghv9-86vm-4v8m.
+
+Lakukan pembaruan terarah cross-spawn ke versi patched 7.1.x yang kompatibel dengan existing dependency range. Versi minimum patched adalah 7.1.0. Pilih versi berdasarkan registry resmi, integritas paket, kompatibilitas dan hasil npm audit.
+Ketentuan:
+
+* Perubahan dependency hanya pada package-lock.json beserta perubahan transitif yang benar-benar diperlukan.
+* package.json tetap.
+* Jangan gunakan npm audit fix --force.
+* Jangan memperbarui dependency lain tanpa kebutuhan.
+* Jangan melemahkan security gate.
+* Catat otorisasi dan diagnosis dalam existing governance record.
+* Jalankan pemeriksaan dependency audit lokal jika tersedia.
+* Satu commit biasa dan satu push pada PR #111 yang sama.
+* Satu siklus CI corrective.
+* Auto-fix OFF.
+* Tidak ada Task baru, PR tambahan, biaya atau akses VPS.
+
+Jika CI gagal lagi, STOP dan laporkan diagnosis. Siklus tambahan memerlukan persetujuan Owner.
+Merge tetap HOLD sampai Second Review memverifikasi exact final HEAD, diff dan seluruh CI gates.
+Lanjutkan langsung tanpa berhenti pada laporan progress.
+Pertahankan MULTIPLECORP — FAST BUILD PROGRESS.
