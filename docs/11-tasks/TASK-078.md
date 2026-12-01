@@ -83,7 +83,7 @@ Staging is the only place where the VPS's own hardware, TLS and the operator's c
 **SECURITY / PERMISSION REQUIREMENTS:**
 
 - synthetic data and synthetic secrets only — never production's data, backups or keys (INFRASTRUCTURE §3; PRODUCTION_DATA_SAFETY); staging's name kept outside the repository (OPI-30)
-- the CSP report endpoint exists on staging only (WS-08; EN-03); the operator alone holds staging's access (INF-01)
+- the CSP report endpoint exists on staging only (WS-08; EN-03); the operator alone holds access to the VPS, the panel and staging's data — the executor's browser use of the staging application under DIR-152 excepted (INF-01)
 
 **COMPANY SCOPE AND FIELD PROJECTION:**
 
@@ -237,7 +237,7 @@ Staging is the only place where the VPS's own hardware, TLS and the operator's c
 - [ ] Lint — N/A: no code in this Task
 - [ ] Typecheck — N/A: no code in this Task
 - [ ] Relevant automated tests — N/A: no code; the operator's record of the stack, the isolation checks, the rehearsal with its step durations and the removal stands in their place
-- [ ] Authorization — the stores reachable only from MULTIPLECORP's containers; no agent access to staging (INF-01; H9-09)
+- [ ] Authorization — the stores reachable only from MULTIPLECORP's containers; no agent access to the VPS, the panel or staging's data, the executor's browser use of the staging application under DIR-152 excepted (INF-01; H9-09)
 - [ ] Route integrity — N/A: no route added or changed
 - [ ] Interaction behavior — N/A: no interaction built or changed
 - [ ] Browser E2E if required — N/A: no journey; the page-before-deployment case recorded from the operator's browser
@@ -336,7 +336,7 @@ Found while proving these fixes, on a slow first start: `db`'s health check went
 - add AI, model or tool attribution to a commit — the Owner's configured identity only ([AGENTS.md](../../AGENTS.md#git-commit-attribution); DIR-022)
 - start before the Owner's execution authorization at OG-4, or mark DONE without the required tests passing and the completion evidence ([TASK_PLAN](TASK_PLAN.md#2-rules-of-the-plan); [DEFINITION_OF_DONE](../08-testing/DEFINITION_OF_DONE.md#2-the-checklist))
 - weaken, skip or delete a valid test to obtain a green run, or adopt a paid tier without the Owner's COST_POLICY decision (DOD-05; [COST_POLICY](../00-governance/COST_POLICY.md))
-- let an agent run a step of this Task or reach staging, the VPS or the panel — the operator alone (INF-01)
+- let an agent run a step of this Task or reach the VPS, the panel or staging's data — the operator alone; the executor's browser use of the staging application under DIR-152 excepted (INF-01)
 - load production data, a production backup or a production secret into staging (INFRASTRUCTURE §3; PRODUCTION_DATA_SAFETY)
 - stop, reload, read or change the second application, or run staging inside its windows or beyond its caps (INF-07; OPI-27)
 - rely on a provider feature, or leave one able to act on the host on without the Owner's and the client's recorded acceptance (INF-08; GLC-24)
