@@ -83,7 +83,7 @@ Staging is the only place where the VPS's own hardware, TLS and the operator's c
 **SECURITY / PERMISSION REQUIREMENTS:**
 
 - synthetic data and synthetic secrets only — never production's data, backups or keys (INFRASTRUCTURE §3; PRODUCTION_DATA_SAFETY); staging's name kept outside the repository (OPI-30)
-- the CSP report endpoint exists on staging only (WS-08; EN-03); the operator alone holds staging's access (INF-01)
+- the CSP report endpoint exists on staging only (WS-08; EN-03); the operator alone holds access to the VPS, the panel and staging's data — the executor's browser use of the staging application under DIR-152 excepted (INF-01)
 
 **COMPANY SCOPE AND FIELD PROJECTION:**
 
@@ -237,7 +237,7 @@ Staging is the only place where the VPS's own hardware, TLS and the operator's c
 - [ ] Lint — N/A: no code in this Task
 - [ ] Typecheck — N/A: no code in this Task
 - [ ] Relevant automated tests — N/A: no code; the operator's record of the stack, the isolation checks, the rehearsal with its step durations and the removal stands in their place
-- [ ] Authorization — the stores reachable only from MULTIPLECORP's containers; no agent access to staging (INF-01; H9-09)
+- [ ] Authorization — the stores reachable only from MULTIPLECORP's containers; no agent access to the VPS, the panel or staging's data, the executor's browser use of the staging application under DIR-152 excepted (INF-01; H9-09)
 - [ ] Route integrity — N/A: no route added or changed
 - [ ] Interaction behavior — N/A: no interaction built or changed
 - [ ] Browser E2E if required — N/A: no journey; the page-before-deployment case recorded from the operator's browser
@@ -306,6 +306,8 @@ Found while proving these fixes, on a slow first start: `db`'s health check went
 - **The shared host:** memory and disk headroom ample after the deployment (about 14 GiB of memory available, 95 % of the disk free); no memory or cost added; the shared Coolify and proxy healthy; no global configuration changed.
 - **The second application:** the coordination with its team confirmed; its existing databases healthy as reported; its staging and production applications not yet deployed, so no application smoke applies to it (NOT APPLICABLE), and no deployment of it reported. REL-03 may proceed in a coordinated window, its workload's availability reconfirmed before each disruptive step.
 
+*2026-11-30 — the predeploy backup before step 5* ([DIR-153](../00-governance/DECISION_LOG.md#dir-153--the-owners-confirmation-of-the-ci-records-the-return-target-and-the-consolidated-batch-2026-12-01)). Operator-reported, received from the Owner on 2026-12-01 and recorded as reported, sanitized; nothing in it reached by an agent: generation `20261130T144102Z-4b4ae7720693` of `4b4ae772`, `backup:run` and `backup:status` exit 0, every checksum VERIFIED, the older generation kept and none removed, the relations owned by the non-superuser backup login, no container unhealthy, the gate PASS, the window and its lock coordinated with the second application's team and released. The `APP_KEY` pairing PASS against the key register's entry, saved again by the operator on 2026-11-30 — the provenance of the copy recorded on 2026-11-29 not established. The off-server copy and the restore drill NOT RUN (TASK-081). Supporting evidence for steps 5 and 6, not REL-03's completion.
+
 *REL-03 — what step 4 gives, and what remains* (criterion 3), the executor's reading of the record and the repository:
 
 - **Credited from step 4:** the release deployed by the production steps — maintenance, drain, the deployment with `migrate` and the workers' and scheduler's restart with the release, the verification, the release of the maintenance —, the deployment's duration 7 min 40 s. The maintenance's, the drain's and the verification's own durations were not recorded; the rollback and the return below measure each. The migration step ran with no pending migration: the duration of a migration that changes the schema is measured at the interrupted-migration case.
@@ -320,8 +322,8 @@ Found while proving these fixes, on a slow first start: `db`'s health check went
 3. In the resource: *Raw Compose Deployment* on, no domain entered for `web`, `MULTIPLECORP_CREDENTIALS_DIR` set, the six variables deleted, the host patches removed — **done on 2026-11-29**, with a verified backup before the deployment, recorded above.
 4. The deployment of the merge commit of this change and §5's checks after a deployment, with the proxy's redirect and certificate — the release candidate `main` at `4b4ae772`, PR #109's merge of 2026-11-29, which carries this change (DIR-151) — **done on 2026-11-29, PASS**, recorded above.
 5. REL-03's code rollback (RBK-01) to `807e66e3` in a maintenance window, the queue drained by the newer workers first, a page of `4b4ae772` loaded before it reloaded or its command refused; each step's duration.
-6. The return to `4b4ae772` with HO-31's checks — an export queued under `807e66e3` worked by `4b4ae772`'s workers, and a page loaded under `807e66e3` posting a command afterwards, committed once —, each step's duration, and §5's checks after the deployment.
-7. With the Owner's explicit approval only: RBK-05 on an empty database — the stack removed with its volumes, synthetic data only, and started again from `4b4ae772`; `migrate` stopped while it runs the migrations; the deployment run again, its recovery and the full migration's duration recorded; §5's checks; then the seed.
+6. The return to `453f4e36` — PR #110's merge, a fixed commit whatever `main` later holds, in place of `4b4ae772` by [DIR-153](../00-governance/DECISION_LOG.md#dir-153--the-owners-confirmation-of-the-ci-records-the-return-target-and-the-consolidated-batch-2026-12-01), its deployment definition, migrations and job payload support identical to both — with HO-31's checks — an export queued under `807e66e3` worked by `453f4e36`'s workers, and a page loaded under `807e66e3` posting a command afterwards, committed once —, each step's duration, and §5's checks after the deployment.
+7. With the Owner's explicit approval only: RBK-05 on an empty database — the stack removed with its volumes, synthetic data only, and started again from the release then deployed — its final target confirmed by the Owner with RBK-05's destructive authorization, not set by step 6's return target (DIR-153); `migrate` stopped while it runs the migrations; the deployment run again, its recovery and the full migration's duration recorded; §5's checks; then the seed.
 8. S-04: `scripts/staging/security-cases.sh`'s SM-08 lines from the operator's machine — the redirect, HSTS at `max-age=300`, the TLS floor, the headers, the cookie flags, debug off, the minimal health check. Its enforced-CSP line waits on WS-08's report-only stage and the Owner's decision to enforce, once the pages have been exercised with no violation report; until then it is recorded as that stage, not as passed.
 9. GLC-19's remainder — MULTIPLECORP's own backup directory and deployment project, its own firewall rules only, none changed — and GLC-24 — the provider's built-in AI agent confirmed disabled, or its reach recorded and accepted by the Owner with the client, as the weekly provider backup's (OPI-29; DIR-130); the backup and restore drill of GLC-19 stay TASK-081's.
 
@@ -336,7 +338,7 @@ Found while proving these fixes, on a slow first start: `db`'s health check went
 - add AI, model or tool attribution to a commit — the Owner's configured identity only ([AGENTS.md](../../AGENTS.md#git-commit-attribution); DIR-022)
 - start before the Owner's execution authorization at OG-4, or mark DONE without the required tests passing and the completion evidence ([TASK_PLAN](TASK_PLAN.md#2-rules-of-the-plan); [DEFINITION_OF_DONE](../08-testing/DEFINITION_OF_DONE.md#2-the-checklist))
 - weaken, skip or delete a valid test to obtain a green run, or adopt a paid tier without the Owner's COST_POLICY decision (DOD-05; [COST_POLICY](../00-governance/COST_POLICY.md))
-- let an agent run a step of this Task or reach staging, the VPS or the panel — the operator alone (INF-01)
+- let an agent run a step of this Task or reach the VPS, the panel or staging's data — the operator alone; the executor's browser use of the staging application under DIR-152 excepted (INF-01)
 - load production data, a production backup or a production secret into staging (INFRASTRUCTURE §3; PRODUCTION_DATA_SAFETY)
 - stop, reload, read or change the second application, or run staging inside its windows or beyond its caps (INF-07; OPI-27)
 - rely on a provider feature, or leave one able to act on the host on without the Owner's and the client's recorded acceptance (INF-08; GLC-24)

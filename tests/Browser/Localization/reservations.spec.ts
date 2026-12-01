@@ -1,10 +1,14 @@
 import { expect, test } from '@playwright/test';
 
 import { auditPage } from '../localization-audit';
+import { onProject } from '../journey-b3-fixtures';
 import { reservationRun } from '../reservation-fixtures';
 
 // TL-10 (TASK-038; LOCALIZATION §3; DOD-16): PG-025 and PG-011's "Reservasi" in both languages — keys of the catalogue,
 // never hardcoded copy; the product's own name stays as entered.
+
+// PG-011 is acted on once its three deferred groups have answered and no region is loading (onProject): a click sent while
+// the predicates were landing missed the moving "Reservasi" button on WebKit (DIR-151; DIR-153).
 
 for (const [locale, texts] of [
     ['id', { page: 'Reservasi', tab: 'Perlu dilepas', demand: 'Perlu direservasi', history: 'Riwayat', active: 'Aktif', reserve: 'Reservasi', lines: 'Baris terkonfirmasi', title: 'Reservasi baris 1' }],
@@ -24,7 +28,7 @@ for (const [locale, texts] of [
         await expect(table).toContainText(texts.active);
         await auditPage(page, locale, 'PG-025');
 
-        await page.goto(`/proyek/${run.project}`);
+        await onProject(page, run.project);
         await page.getByRole('list', { name: texts.lines }).locator('[data-line="1"]').getByRole('button', { name: texts.reserve, exact: true }).click();
         await expect(page.getByRole('alertdialog')).toContainText(texts.title);
         await auditPage(page, locale, 'PG-011 with the reservation dialog');
